@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRACTICE ACTIVITY</title>
+</head>
+<body>
+    
+    <h1> Saving Money Progress Tracker </h1>
+    <div class="box">
+        <h2> FOR Loop (Fixed number of Weeks) </h2>
+        <div id="forResult"></div>
+        <button onclick="formSavingsParty()"> Start FOR LOOP </button>
+    </div>
+    <div id="forResult"></div>
+
+    <div class="box">
+        <h2> WHILE Loop (Save Until Goal) </h2>
+        <div id="whileResult"></div>
+        <button onclick="whileLoopSavings()"> Start WHILE LOOP </button>
+    </div>
+    <div id="whileResult"></div>
+
+    <div class="box">
+        <h2> DO-WHILE Loop (Save At Least Once) </h2>
+        <div id="doWhileResult"></div>
+        <button onclick="doWhileLoopSavings()"> Start DO WHILE Loop </button>
+    </div>
+    <div id="doWhileResult"></div>
+
+    <script>
+
+        function formSavingsParty() {
+            let weeklySave = 1000;
+            let total = 0;
+            let output = "";
+            for (let week = 1; week <= 5; week++) {
+                total += weeklySave;
+                output += "<p>Week " + week + "Total Savings = Php" + total + "</p>";
+            }
+            document.getElementById("forResult").innerHTML = output;
+        }
+
+
+        function whileLoopSavings(){
+            let weeklySave = 1000;
+            let total = 0;
+            let goal = 10000;
+            let week = 0;
+            let output = "";
+            while (total < goal){
+                week++;
+                total += weeklySave;
+                output += "<p>Week" + week + "Total Savings = Php " + total + "</p>";
+            }
+            output += "<strong>Goal Reached!</strong>";
+            document.getElementById("whileResult").innerHTML = output;
+        }
+
+
+        function doWhileLoopSavings(){
+            let weeklySave = 2000;
+            let total = 0;
+            let goal = 20000;
+            let week = 0;
+            let output = "";
+            do {
+                week++;
+                total += weeklySave;
+                output += "<p>Week" + week + "Total Savings = Php " + total + "</p>";
+            } while (total < goal);
+            output += "<strong>Goal Reached!</strong>";
+            document.getElementById("doWhileResult").innerHTML = output;
+        }
+    </script>
+</body>
+</html>
